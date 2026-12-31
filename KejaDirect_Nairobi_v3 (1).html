@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KejaDirect Nairobi — Verified Student Hostels & Homes</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .blur-contact { filter: blur(5px); user-select: none; pointer-events: none; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.14); }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes slideInRight {
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .animate-slide-in { animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="switchMainTab('browse')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-house-circle-check text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-slate-900 text-lg tracking-tight">Keja<span class="text-emerald-600">Direct</span></span>
+          <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Nairobi • Verified Hostels & Homes</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button id="nav-browse" onclick="switchMainTab('browse')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Browse All
+        </button>
+        <button id="nav-universities" onclick="switchMainTab('universities')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-graduation-cap mr-1.5"></i>Campus Hostels
+        </button>
+        <button id="nav-saved" onclick="switchMainTab('saved')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-heart mr-1.5 text-rose-500"></i>Saved
+          <span id="nav-saved-badge" class="hidden ml-1 bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="nav-compare" onclick="openCompareModal()" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-scale-balanced mr-1.5 text-indigo-500"></i>Compare
+          <span id="nav-compare-badge" class="hidden ml-1 bg-indigo-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="nav-caretaker" onclick="switchMainTab('caretaker')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-user-shield mr-1.5"></i>Caretaker Portal
+        </button>
+        <button id="nav-inquiries" onclick="switchMainTab('inquiries')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition">
+          <i class="fa-solid fa-comments mr-1.5"></i>Inquiries
+          <span id="nav-inq-badge" class="hidden ml-1 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Auth / Pass Status Area -->
+      <div class="flex items-center gap-2 sm:gap-3" id="navbar-auth-area"></div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 pt-0.5">
+      <button onclick="switchMainTab('browse')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Browse</button>
+      <button onclick="switchMainTab('universities')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Campus</button>
+      <button onclick="switchMainTab('saved')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700"><i class="fa-solid fa-heart text-rose-500 mr-1"></i>Saved</button>
+      <button onclick="openCompareModal()" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700"><i class="fa-solid fa-scale-balanced text-indigo-500 mr-1"></i>Compare</button>
+      <button onclick="switchMainTab('caretaker')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Caretaker</button>
+      <button onclick="switchMainTab('inquiries')" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Inquiries</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ======== VIEW 1: BROWSE, UNIVERSITIES & SAVED ======== -->
+    <section id="view-browse">
+      <!-- Hero Banner -->
+      <div id="hero-banner" class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3 py-1 rounded-full text-xs font-semibold text-emerald-100">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                Nairobi Verified Directory • Boys Only, Girls Only & Co-ed Hostels
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                See Every Room Photo. <span class="text-amber-400">Connect Directly</span> to Caretakers.
+              </h1>
+              <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl">
+                Filter by <strong>Boys Only</strong>, <strong>Girls Only</strong>, or <strong>Mixed</strong> student hostels. Browse real photo galleries, inspect room tiers, curfew rules, comfort scores, and upload your own listing photos directly.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button onclick="openUnlockModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl text-sm shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                  <i class="fa-solid fa-unlock-keyhole"></i> Get Tenant Pass (KES 1,500)
+                </button>
+                <button onclick="switchMainTab('caretaker')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-camera"></i> Post Hostel + Upload Photos
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Stats & Pricing Cards -->
+            <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-white text-sm">Students & House Hunters</h3>
+                    <span class="text-amber-300 font-extrabold text-sm">KES 1,500</span>
+                  </div>
+                  <p class="text-xs text-emerald-100/80 mt-0.5">One-time pass unlocks ALL direct caretaker phones, WhatsApp links, and exact gate directions.</p>
+                </div>
+              </div>
+              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-images"></i>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-white text-sm">Caretakers & Landlords</h3>
+                    <span class="text-emerald-300 font-extrabold text-sm">KES 2,000/mo</span>
+                  </div>
+                  <p class="text-xs text-emerald-100/80 mt-0.5">Upload multiple real photos straight from your phone or PC, set gender rules, and fill vacancies fast.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-5">
+          <!-- Context Banner -->
+          <div id="context-banner" class="hidden mb-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 text-emerald-900 text-sm" id="context-banner-text"></div>
+            <button onclick="switchMainTab('browse')" class="text-xs font-semibold text-emerald-700 hover:underline">Show All Nairobi</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+            <!-- Instant Search -->
+            <div class="lg:col-span-3 relative">
+              <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input id="filter-search" type="text" placeholder="Search hostel, estate, campus..." oninput="applyFilters(true)"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+
+            <!-- Gender Filter -->
+            <div class="lg:col-span-2">
+              <select id="filter-gender" onchange="applyFilters(true)" class="w-full px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">All Genders</option>
+                <option value="Boys Only">Boys Only</option>
+                <option value="Girls Only">Girls Only</option>
+                <option value="Mixed / Co-ed">Mixed / Co-ed</option>
+              </select>
+            </div>
+
+            <!-- University Filter -->
+            <div class="lg:col-span-2">
+              <select id="filter-uni" onchange="applyFilters(true)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">All Universities</option>
+              </select>
+            </div>
+
+            <!-- Estate Filter -->
+            <div class="lg:col-span-2">
+              <select id="filter-estate" onchange="applyFilters(true)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">All Estates</option>
+              </select>
+            </div>
+
+            <!-- Property Type Filter -->
+            <div class="lg:col-span-2">
+              <select id="filter-type" onchange="applyFilters(true)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">All Room Types</option>
+              </select>
+            </div>
+
+            <!-- Sort Filter -->
+            <div class="lg:col-span-1">
+              <select id="filter-sort" onchange="applyFilters(true)" class="w-full px-2 py-2.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="newest">New</option>
+                <option value="price-asc">Low $</option>
+                <option value="price-desc">High $</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Amenity Chips + Max Rent Slider -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-1.5" id="amenity-chips">
+              <span class="text-[11px] font-bold text-slate-500 mr-1">Must Have:</span>
+              <button type="button" onclick="toggleAmenityFilter('Wi-Fi')" data-chip="Wi-Fi" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition">Wi-Fi</button>
+              <button type="button" onclick="toggleAmenityFilter('Hot Shower')" data-chip="Hot Shower" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition">Hot Shower</button>
+              <button type="button" onclick="toggleAmenityFilter('Borehole')" data-chip="Borehole" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition">Borehole Water</button>
+              <button type="button" onclick="toggleAmenityFilter('CCTV')" data-chip="CCTV" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition">CCTV</button>
+              <button type="button" onclick="toggleAmenityFilter('Study')" data-chip="Study" class="chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition">Study Room</button>
+            </div>
+
+            <div class="flex items-center gap-3 flex-1 min-w-[210px] max-w-xs">
+              <label for="filter-max-rent" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Max Rent:</label>
+              <input id="filter-max-rent" type="range" min="3000" max="45000" step="500" value="45000" oninput="updateRentLabel(); applyFilters(true)"
+                class="w-full accent-emerald-600 cursor-pointer" />
+              <span id="max-rent-label" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg whitespace-nowrap">45,000+</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <span id="results-counter" class="text-xs font-semibold text-slate-600">0 Listings</span>
+              <button onclick="resetFilters()" class="text-xs font-semibold text-slate-500 hover:text-emerald-700 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-emerald-300 transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 mt-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-3">
+            <i class="fa-solid fa-house-circle-xmark"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">No matching hostels found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try changing the gender filter, clearing amenity chips, or increasing the max rent slider.</p>
+          <button onclick="resetFilters()" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl">Reset All Filters</button>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-controls" class="mt-8 flex flex-wrap items-center justify-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ======== VIEW 2: CARETAKER PORTAL (WITH REAL PHOTO UPLOAD) ======== -->
+    <section id="view-caretaker" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 to-emerald-900 rounded-2xl p-6 sm:p-8 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full">
+            <i class="fa-solid fa-user-shield"></i> Caretaker & Landlord Portal
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Post Your Hostel with Real Photos</h2>
+          <p class="text-sm text-slate-300">
+            Upload photos directly from your phone or computer — they are automatically optimized, previewed live, and displayed immediately on the Nairobi directory.
+          </p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 w-full lg:w-auto min-w-[260px]" id="caretaker-sub-card"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Add New Property Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Add a Student Hostel / House Listing</h3>
+              <p class="text-xs text-slate-500">All uploaded pictures save locally and show immediately on cards & galleries.</p>
+            </div>
+            <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">Instant Publish</span>
+          </div>
+
+          <form id="add-property-form" onsubmit="handleAddProperty(event)" class="space-y-4">
+            <!-- PHOTO UPLOAD DROPZONE -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Hostel / Room Pictures * (Upload 1–6 photos)</label>
+              <div id="upload-dropzone"
+                onclick="document.getElementById('cp-photos').click()"
+                class="border-2 border-dashed border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50 rounded-2xl p-5 text-center cursor-pointer transition">
+                <input id="cp-photos" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoFiles(event)" />
+                <div class="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-2">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-800">Click to upload pictures or drag & drop here</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">JPG, PNG, or WEBP • First image becomes the main cover photo</p>
+              </div>
+              <div id="photo-preview-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-3 hidden"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Hostel / Building Name *</label>
+                <input id="cp-title" required type="text" placeholder="e.g. Summit Boys Residence" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Estate / Area *</label>
+                <select id="cp-estate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Gender Rule *</label>
+                <select id="cp-gender" required class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm bg-emerald-50 font-bold text-emerald-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                  <option value="Boys Only">Boys Only</option>
+                  <option value="Girls Only">Girls Only</option>
+                  <option value="Mixed / Co-ed">Mixed / Co-ed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Room Type *</label>
+                <select id="cp-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Base Rent / Month (KES) *</label>
+                <input id="cp-rent" required type="number" min="2000" max="100000" placeholder="e.g. 6500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nearest University *</label>
+                <select id="cp-uni" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Distance to Campus Gate *</label>
+                <input id="cp-distance" required type="text" placeholder="e.g. 3 mins walk to KU Gate B" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Caretaker Name *</label>
+                <input id="cp-caretaker" required type="text" placeholder="e.g. Mr. David Njuguna" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Caretaker Phone (Safaricom) *</label>
+                <input id="cp-phone" required type="text" placeholder="e.g. +254 712 345 678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Deposit & Terms</label>
+                <input id="cp-deposit" type="text" placeholder="e.g. 1 Month Rent + KES 1,000 Key Deposit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Exact Gate Directions *</label>
+                <input id="cp-gate" required type="text" placeholder="e.g. Blue steel gate opposite Equity ATM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Amenities (comma separated)</label>
+                <input id="cp-amenities" type="text" value="High-Speed Wi-Fi, Hot Shower, Borehole Water, CCTV Security, Study Desks, Prepaid Tokens" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Curfew & Guest Rules</label>
+                <input id="cp-rules" type="text" placeholder="e.g. Gate closes 11:00 PM, registered guests only" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i> Publish Hostel with Uploaded Photos
+            </button>
+          </form>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-1">My Published Hostels</h3>
+            <p class="text-xs text-slate-500 mb-4">Manage listings you've uploaded from this portal.</p>
+            <div id="caretaker-my-listings" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Recent Student Inquiries</h3>
+            <p class="text-xs text-slate-500 mb-4">Direct messages from verified students.</p>
+            <div id="caretaker-inquiries-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== VIEW 3: ASK / INQUIRY HELP DESK ======== -->
+    <section id="view-inquiries" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm h-fit">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Ask KejaDirect Support</h2>
+              <p class="text-xs text-slate-500">Need help finding a boys, girls, or co-ed hostel on budget?</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleGlobalInquiry(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred University / Campus Area</label>
+              <input id="inq-area" required type="text" placeholder="e.g. Near KU Main Gate, Juja JKUAT, Roysambu..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Gender Rule</label>
+                <select id="inq-gender" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                  <option value="Boys Only">Boys Only</option>
+                  <option value="Girls Only">Girls Only</option>
+                  <option value="Mixed / Co-ed">Mixed / Co-ed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Monthly Budget (KES)</label>
+                <input id="inq-budget" type="text" placeholder="e.g. 4,500 - 8,000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Message / Requirements *</label>
+              <textarea id="inq-message" required rows="4" placeholder="e.g. single room, hot shower, borehole water, quiet study environment..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Send Inquiry
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">My Inquiries & Live Replies</h2>
+              <p class="text-xs text-slate-500">All caretaker and KejaDirect support conversations appear here.</p>
+            </div>
+            <span id="inq-count-pill" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 threads</span>
+          </div>
+          <div id="my-inquiries-thread" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-white font-extrabold text-lg mb-2">
+          <i class="fa-solid fa-house-circle-check text-emerald-500"></i> KejaDirect Nairobi
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Real room photos, transparent rules, and direct caretaker contacts across Nairobi and all major Kenyan campuses.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Pricing</h4>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li>• Tenant Unlock Pass: <strong class="text-amber-400">KES 1,500</strong> (One-time)</li>
+          <li>• Caretaker Listing: <strong class="text-emerald-400">KES 2,000</strong> / month</li>
+          <li>• Browsing & Galleries: <strong class="text-white">Free</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Top Campuses</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          KU • UoN • Strathmore • JKUAT • USIU-Africa • Daystar • KCA University • TUK
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Payments & Support</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li>M-Pesa payment number: <strong class="text-white">0103071118</strong></li>
+          <li>Email: <a class="text-emerald-300 hover:underline" href="mailto:bennire556@gmail.com">bennire556@gmail.com</a></li>
+          <li><a class="text-emerald-300 hover:underline" href="https://wa.me/254103071118" target="_blank" rel="noopener">WhatsApp payment support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      © 2026 KejaDirect Nairobi. Built for transparent, comfortable student housing.
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: PROPERTY DETAILS + PHOTO GALLERY + REVIEWS ==================== -->
+  <div id="property-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('property-modal')" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="property-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COMPARE HOSTELS ==================== -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+      <button onclick="closeModal('compare-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="flex items-center justify-between mb-4 pr-8">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900"><i class="fa-solid fa-scale-balanced text-indigo-600 mr-2"></i>Side-by-Side Hostel Comparison</h3>
+          <p class="text-xs text-slate-500">Compare up to 3 hostels to pick the one that best fits your comfort and budget.</p>
+        </div>
+        <button onclick="clearCompare()" class="text-xs font-semibold text-rose-600 hover:underline">Clear All</button>
+      </div>
+      <div id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AUTH WITH 2FA ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+
+      <div id="auth-step-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h3 id="auth-title" class="text-lg font-extrabold text-slate-900">Sign In to KejaDirect</h3>
+            <p class="text-xs text-slate-500">Demo verification for student housing</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-4">
+          <button type="button" id="tab-signin" onclick="setAuthMode('signin')" class="py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-900">Sign In</button>
+          <button type="button" id="tab-signup" onclick="setAuthMode('signup')" class="py-1.5 text-xs font-bold rounded-lg text-slate-600">Create Account</button>
+        </div>
+
+        <form onsubmit="handleAuthStep1(event)" class="space-y-3">
+          <div id="auth-name-group" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+            <input id="auth-name" type="text" placeholder="e.g. Brian Mwangi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div id="auth-role-group" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
+            <select id="auth-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Student / House Hunter">Student / House Hunter</option>
+              <option value="Caretaker / Landlord">Hostel Caretaker / Landlord</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Gmail / Email Address</label>
+            <input id="auth-email" required type="email" placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input id="auth-password" required type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
+            Continue (Demo Verification)
+          </button>
+        </form>
+      </div>
+
+      <div id="auth-step-2" class="hidden text-center">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Enter 6-Digit Verification Code</h3>
+        <p class="text-xs text-slate-500 mt-1">We sent a demo code to <strong id="otp-email-display" class="text-slate-800"></strong>.</p>
+        <form onsubmit="handleVerifyOtp(event)" class="mt-5 space-y-4">
+          <input id="otp-input" type="text" maxlength="6" required placeholder="000000"
+            class="w-full text-center tracking-[0.5em] text-2xl font-extrabold py-3 rounded-xl border-2 border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          <div id="otp-error" class="hidden text-xs font-semibold text-rose-600">Invalid code. Please check your notification.</div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition">
+            Verify & Complete Sign In
+          </button>
+        </form>
+        <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+          <button type="button" onclick="backToAuthStep1()" class="hover:text-slate-800 font-semibold"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+          <button type="button" id="resend-otp-btn" onclick="resendOtp()" class="text-emerald-700 font-semibold hover:underline disabled:text-slate-400">Resend Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: M-PESA ==================== -->
+  <div id="mpesa-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal('mpesa-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div id="mpesa-step-form">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-[#4eb848] text-white flex items-center justify-center font-extrabold text-sm">M-P</div>
+          <div>
+            <h3 id="mpesa-title" class="text-lg font-extrabold text-slate-900">M-Pesa Payment Instructions</h3>
+            <p id="mpesa-subtitle" class="text-xs text-slate-500">Manual payment verification</p>
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 mb-4 flex items-center justify-between">
+          <span class="text-xs font-semibold text-emerald-900">Amount Payable</span>
+          <span id="mpesa-amount" class="text-lg font-extrabold text-emerald-700">KES 1,500</span>
+        </div>
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 mb-4 text-xs text-emerald-950">
+          <p class="font-bold mb-1">Pay via M-Pesa</p>
+          <p>Send the exact amount to:</p>
+          <p class="text-lg font-extrabold tracking-wide my-1">0103071118</p>
+          <p>Keep your M-Pesa confirmation message and send it on WhatsApp for verification.</p>
+          <p class="mt-1">Support: <a class="font-bold underline text-emerald-700" href="mailto:bennire556@gmail.com">bennire556@gmail.com</a></p>
+        </div>
+        <form onsubmit="handleMpesaPay(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your M-Pesa Sender Phone Number</label>
+            <input id="mpesa-phone" required type="text" placeholder="07XX XXX XXX"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-[#4eb848] hover:bg-[#429f3d] text-white font-bold py-3 rounded-xl text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-mobile-screen-button"></i> I Have Paid — Send Proof on WhatsApp
+          </button>
+        </form>
+      </div>
+      <div id="mpesa-step-processing" class="hidden text-center py-6">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">Payment verification pending</h3>
+        <p class="text-xs text-slate-500 mt-1">Send your M-Pesa message to KejaDirect support on WhatsApp to activate your pass.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIMULATED GMAIL 2FA NOTIFICATION ==================== -->
+  <div id="gmail-toast" class="hidden fixed bottom-5 right-5 z-[60] max-w-sm w-[calc(100%-2.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-slide-in">
+    <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <i class="fa-brands fa-google text-amber-400"></i> Local Verification Code (Demo)
+      </div>
+      <button onclick="document.getElementById('gmail-toast').classList.add('hidden')" class="text-slate-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-4">
+      <div class="text-xs font-bold text-slate-900">KejaDirect Security &lt;verify@kejadirect.co.ke&gt;</div>
+      <div class="text-[11px] text-slate-500 mb-2">Subject: Your 6-Digit Verification Code</div>
+      <div class="mt-2 flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2">
+        <span id="gmail-toast-code" class="text-xl font-extrabold tracking-[0.25em] text-emerald-700">123456</span>
+        <button onclick="autoFillOtp()" class="text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg hover:bg-emerald-700">Auto-Fill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL TOAST ==================== -->
+  <div id="app-toast" class="hidden fixed top-20 right-5 z-[70] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 animate-slide-in">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="app-toast-text"></span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    const ESTATES = [
+      'Kahawa Sukari', 'Kahawa West', 'Roysambu', 'Kasarani (Seasons)', 'Kasarani (Hunters)', 'Kasarani (Sunton)',
+      'Juja', 'Ruaka', 'Zimmerman', 'Githurai 45', 'Madaraka', 'Ngara', 'South B', 'South C', 'Kilimani', 'Westlands', 'Ruiru', 'Syokimau', 'Rongai'
+    ];
+
+    const UNIVERSITIES = [
+      { name: 'Kenyatta University (KU)', short: 'KU', estates: ['Kahawa Sukari', 'Kahawa West', 'Zimmerman', 'Roysambu', 'Githurai 45'] },
+      { name: 'University of Nairobi (UoN)', short: 'UoN', estates: ['Ngara', 'Westlands', 'Kilimani'] },
+      { name: 'Strathmore University', short: 'Strathmore', estates: ['Madaraka', 'South B', 'South C'] },
+      { name: 'JKUAT (Juja)', short: 'JKUAT', estates: ['Juja', 'Ruiru'] },
+      { name: 'USIU-Africa', short: 'USIU', estates: ['Roysambu', 'Kasarani (Seasons)', 'Zimmerman'] },
+      { name: 'Daystar University', short: 'Daystar', estates: ['Syokimau', 'South B', 'Kilimani'] },
+      { name: 'KCA University', short: 'KCA', estates: ['Roysambu', 'Kasarani (Sunton)', 'Ngara'] },
+      { name: 'Technical University of Kenya (TUK)', short: 'TUK', estates: ['South B', 'Ngara'] }
+    ];
+
+    const PROPERTY_TYPES = [
+      'Shared Student Hostel',
+      'Single Private Hostel Room',
+      'Bedsitter',
+      'Studio / Executive Room',
+      '1 Bedroom Student Flat'
+    ];
+
+    const HOSTEL_NAMES_BOYS = [
+      'Apex Men Student Residence', 'St. Jude Boys Hostel', 'Peak Boys Student Lodge', 'Summit Men Hostels',
+      'Elite Boys Residency', 'Oakwood Men Student Court', 'Frontline Boys Hostel', 'Horizon Men Student Suites',
+      'Savannah Boys Residence', 'Prestige Men Hostels', 'Royal Men Student Haven'
+    ];
+
+    const HOSTEL_NAMES_GIRLS = [
+      'Prestige Girls Student Residence', 'St. Mary Girls Hostel', 'Peak Girls Student Lodge', 'Grace Women Hostels',
+      'Emerald Girls Residency', 'Blossom Female Student Court', 'Serene Girls Hostel', 'Pearl Women Student Suites',
+      'Savannah Ladies Residence', 'Harmony Girls Hostels', 'Victoria Female Student Haven'
+    ];
+
+    const HOSTEL_NAMES_MIXED = [
+      'Qwetu Student Residence (Separate Wings)', 'Jumuia Student Hostel (Mixed Wings)', 'Horizon Student Living',
+      'Varsity Towers (Male & Female Wings)', 'Campus Gate Student Suites', 'Unity Student Residence',
+      'Royal Student Complex (Gender Separated)', 'Greenview Student Residency (Dual Wings)'
+    ];
+
+    const CARETAKERS = [
+      { name: 'Mr. Peter Kamau', phone: '+254 712 345 678', wa: '254712345678' },
+      { name: 'Mrs. Grace Wanjiku', phone: '+254 721 890 123', wa: '254721890123' },
+      { name: 'Mr. Daniel Ochieng', phone: '+254 703 456 789', wa: '254703456789' },
+      { name: 'Ms. Faith Njeri', phone: '+254 715 678 901', wa: '254715678901' },
+      { name: 'Mr. Joseph Mwangi', phone: '+254 722 555 444', wa: '254722555444' },
+      { name: 'Mrs. Mary Akinyi', phone: '+254 724 333 222', wa: '254724333222' },
+      { name: 'Mr. Samuel Mutua', phone: '+254 701 112 233', wa: '254701112233' },
+      { name: 'Mr. John Otieno', phone: '+254 718 223 344', wa: '254718223344' },
+      { name: 'Mrs. Esther Chebet', phone: '+254 725 445 566', wa: '254725445566' },
+      { name: 'Mr. Patrick Njoroge', phone: '+254 708 777 888', wa: '254708777888' },
+      { name: 'Ms. Mercy Wambui', phone: '+254 714 888 999', wa: '254714888999' }
+    ];
+
+    const ROOM_PHOTOS = [
+      'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=75',
+      'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=75'
+    ];
+
+    const PHOTO_LABELS = ['Room Interior', 'Study & Bed Area', 'Building & Exterior', 'Common Lounge'];
+
+    function maskPhone(phone) {
+      const digits = phone.replace(/\s+/g, '');
+      return `+254 7** *** *${digits.slice(-2)}`;
+    }
+
+    function generateSeedListings() {
+      const items = [];
+      for (let i = 1; i <= 60; i++) {
+        const gender = i % 3 === 1 ? 'Boys Only' : (i % 3 === 2 ? 'Girls Only' : 'Mixed / Co-ed');
+        const uniObj = UNIVERSITIES[i % UNIVERSITIES.length];
+        const estate = uniObj.estates[i % uniObj.estates.length];
+        const type = PROPERTY_TYPES[i % PROPERTY_TYPES.length];
+
+        let title = gender === 'Boys Only'
+          ? HOSTEL_NAMES_BOYS[i % HOSTEL_NAMES_BOYS.length]
+          : gender === 'Girls Only'
+            ? HOSTEL_NAMES_GIRLS[i % HOSTEL_NAMES_GIRLS.length]
+            : HOSTEL_NAMES_MIXED[i % HOSTEL_NAMES_MIXED.length];
+
+        const ct = CARETAKERS[i % CARETAKERS.length];
+        const imgs = [
+          ROOM_PHOTOS[i % ROOM_PHOTOS.length],
+          ROOM_PHOTOS[(i + 1) % ROOM_PHOTOS.length],
+          ROOM_PHOTOS[(i + 3) % ROOM_PHOTOS.length],
+          ROOM_PHOTOS[(i + 5) % ROOM_PHOTOS.length]
+        ];
+
+        let rent = 3500 + (i % 6) * 1200;
+        if (type === 'Single Private Hostel Room') rent += 2500;
+        if (type === 'Bedsitter') rent += 3500;
+        if (type === 'Studio / Executive Room') rent += 5500;
+        if (type === '1 Bedroom Student Flat') rent += 9000;
+
+        const rating = (4.2 + ((i * 7) % 8) * 0.1).toFixed(1);
+        const gateMark = `Near ${uniObj.short} Gate ${i % 2 === 0 ? 'A' : 'B'}, behind the main shopping center, ${i % 2 === 0 ? 'dark blue steel gate' : 'maroon gate with CCTV signs'}. Ask for caretaker ${ct.name}.`;
+
+        items.push({
+          id: `hostel-${i}`,
+          title: `${title} — ${type}`,
+          gender,
+          estate,
+          university: uniObj.name,
+          universityShort: uniObj.short,
+          type,
+          rent,
+          rating: Number(rating),
+          reviews: [
+            { author: 'Kevin M.', stars: 5, text: 'Water is always available and the Wi-Fi is fast enough for Zoom classes.' },
+            { author: 'Sharon K.', stars: 4, text: 'Very clean rooms and helpful caretaker. Quiet place for studying.' }
+          ],
+          deposit: '1 Month Rent + KES 1,000 Key & Water Deposit',
+          distance: `${2 + (i % 6)} mins walk to ${uniObj.short} Main Gate`,
+          caretaker: ct.name,
+          phone: ct.phone,
+          maskedPhone: maskPhone(ct.phone),
+          waDigits: ct.wa,
+          gateInstructions: gateMark,
+          curfew: gender === 'Mixed / Co-ed'
+            ? 'Gate closes at 11:00 PM. Strictly separate male and female wings with biometric gates.'
+            : gender === 'Boys Only'
+              ? 'Gate closes at 11:30 PM. Boys only residence with 24/7 watchman.'
+              : 'Gate closes at 10:00 PM. High-security girls-only residence with female warden on duty.',
+          occupancyOptions: [
+            { sharing: '4-Sharing Room', price: Math.max(2500, rent - 1200) },
+            { sharing: '2-Sharing (Twin)', price: rent },
+            { sharing: 'Single Private', price: rent + 3000 }
+          ],
+          amenities: [
+            'High-Speed Wi-Fi (20Mbps)', '24/7 Hot Shower', 'CCTV Security', 'Study Desks & Chairs',
+            'Borehole Water Backup', 'Shared Kitchen', 'Prepaid Tokens', 'Student Lounge',
+            'Biometric Gate Access', 'Laundry Drying Area'
+          ],
+          images: imgs,
+          image: imgs[0],
+          verified: true,
+          featured: i <= 8 || i % 7 === 0,
+          isUserAdded: false,
+          createdAt: Date.now() - i * 3600000
+        });
+      }
+      return items;
+    }
+
+    // ---------- STATE ----------
+    let state = {
+      listings: JSON.parse(localStorage.getItem('kd_hostels_v2')) || generateSeedListings(),
+      savedIds: JSON.parse(localStorage.getItem('kd_saved_ids')) || [],
+      compareIds: [],
+      currentUser: JSON.parse(localStorage.getItem('kd_current_user')) || null,
+      hasTenantPass: JSON.parse(localStorage.getItem('kd_tenant_pass')) || false,
+      caretakerSubExpiry: localStorage.getItem('kd_caretaker_sub_expiry') || null,
+      inquiries: JSON.parse(localStorage.getItem('kd_inquiries')) || [
+        {
+          id: 'inq-welcome',
+          propertyTitle: 'KejaDirect Student Support',
+          sender: 'KejaDirect Team',
+          area: 'All Nairobi Campuses',
+          budget: 'Any',
+          message: 'Karibu! Filter by Boys Only, Girls Only, or Co-ed, compare up to 3 hostels side-by-side, save favorites, and upload real room photos in the Caretaker Portal.',
+          reply: 'Tip: Click any hostel to open its full multi-photo gallery, room rate tiers, student reviews, and direct caretaker contacts.',
+          time: 'Today, 08:30 AM'
+        }
+      ],
+      activeTab: 'browse',
+      activeAmenityFilters: [],
+      filteredListings: [],
+      currentPage: 1,
+      perPage: 12,
+      uploadedPhotos: [],
+      pendingAuth: null,
+      currentOtp: null,
+      otpTimer: null,
+      mpesaContext: 'tenant',
+      modalActiveListingId: null,
+      modalActivePhotoIdx: 0
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem('kd_hostels_v2', JSON.stringify(state.listings));
+      } catch (err) {
+        showToast('Note: Browser storage is full — uploaded photo kept for this session.');
+      }
+      localStorage.setItem('kd_saved_ids', JSON.stringify(state.savedIds));
+      localStorage.setItem('kd_current_user', JSON.stringify(state.currentUser));
+      localStorage.setItem('kd_tenant_pass', JSON.stringify(state.hasTenantPass));
+      if (state.caretakerSubExpiry) localStorage.setItem('kd_caretaker_sub_expiry', state.caretakerSubExpiry);
+      localStorage.setItem('kd_inquiries', JSON.stringify(state.inquiries));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('app-toast');
+      document.getElementById('app-toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function init() {
+      populateSelectOptions();
+      renderNavbarAuth();
+      updateBadges();
+      setupDragAndDrop();
+      switchMainTab('browse');
+    }
+
+    function populateSelectOptions() {
+      const estateSel = document.getElementById('filter-estate');
+      const cpEstateSel = document.getElementById('cp-estate');
+      ESTATES.forEach(e => {
+        estateSel.innerHTML += `<option value="${e}">${e}</option>`;
+        cpEstateSel.innerHTML += `<option value="${e}">${e}</option>`;
+      });
+      const uniSel = document.getElementById('filter-uni');
+      const cpUniSel = document.getElementById('cp-uni');
+      UNIVERSITIES.forEach(u => {
+        uniSel.innerHTML += `<option value="${u.name}">${u.short} — ${u.name}</option>`;
+        cpUniSel.innerHTML += `<option value="${u.name}">${u.short} — ${u.name}</option>`;
+      });
+      const typeSel = document.getElementById('filter-type');
+      const cpTypeSel = document.getElementById('cp-type');
+      PROPERTY_TYPES.forEach(t => {
+        typeSel.innerHTML += `<option value="${t}">${t}</option>`;
+        cpTypeSel.innerHTML += `<option value="${t}">${t}</option>`;
+      });
+    }
+
+    function updateBadges() {
+      const inqBadge = document.getElementById('nav-inq-badge');
+      inqBadge.textContent = state.inquiries.length;
+      inqBadge.classList.toggle('hidden', state.inquiries.length === 0);
+
+      const savedBadge = document.getElementById('nav-saved-badge');
+      savedBadge.textContent = state.savedIds.length;
+      savedBadge.classList.toggle('hidden', state.savedIds.length === 0);
+
+      const cmpBadge = document.getElementById('nav-compare-badge');
+      cmpBadge.textContent = state.compareIds.length;
+      cmpBadge.classList.toggle('hidden', state.compareIds.length === 0);
+
+      const pill = document.getElementById('inq-count-pill');
+      if (pill) pill.textContent = `${state.inquiries.length} thread${state.inquiries.length === 1 ? '' : 's'}`;
+    }
+
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      ['browse', 'universities', 'saved', 'caretaker', 'inquiries'].forEach(t => {
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) {
+          navBtn.className = t === tab
+            ? 'nav-tab px-3 py-2 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-sm'
+            : 'nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+
+      const browseView = document.getElementById('view-browse');
+      const heroBanner = document.getElementById('hero-banner');
+      const caretakerView = document.getElementById('view-caretaker');
+      const inquiriesView = document.getElementById('view-inquiries');
+      const ctxBanner = document.getElementById('context-banner');
+      const ctxText = document.getElementById('context-banner-text');
+
+      browseView.classList.add('hidden');
+      caretakerView.classList.add('hidden');
+      inquiriesView.classList.add('hidden');
+
+      if (tab === 'browse' || tab === 'universities' || tab === 'saved') {
+        browseView.classList.remove('hidden');
+        heroBanner.classList.toggle('hidden', tab === 'saved');
+        if (tab === 'universities') {
+          ctxBanner.classList.remove('hidden');
+          ctxText.innerHTML = `<i class="fa-solid fa-graduation-cap text-emerald-600 text-lg"></i><span><strong>Campus Student Hostels:</strong> Verified accommodation near UoN, KU, Strathmore, JKUAT, USIU, Daystar, KCA & TUK.</span>`;
+        } else if (tab === 'saved') {
+          ctxBanner.classList.remove('hidden');
+          ctxText.innerHTML = `<i class="fa-solid fa-heart text-rose-500 text-lg"></i><span><strong>My Saved Hostels (${state.savedIds.length}):</strong> Your shortlisted rooms ready to compare or call.</span>`;
+        } else {
+          ctxBanner.classList.add('hidden');
+        }
+        applyFilters(true);
+      } else if (tab === 'caretaker') {
+        caretakerView.classList.remove('hidden');
+        renderCaretakerPortal();
+      } else if (tab === 'inquiries') {
+        inquiriesView.classList.remove('hidden');
+        renderInquiriesThread();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavbarAuth() {
+      const area = document.getElementById('navbar-auth-area');
+      if (!state.currentUser) {
+        area.innerHTML = `
+          <button onclick="openAuthModal('signin')" class="text-xs sm:text-sm font-semibold text-slate-700 hover:text-emerald-700 px-2.5 py-2 rounded-xl">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition">Get Started</button>
+        `;
+      } else {
+        const passBadge = state.hasTenantPass
+          ? `<span class="hidden sm:inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-unlock"></i> Pass Active</span>`
+          : `<button onclick="openUnlockModal()" class="hidden sm:inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full transition">Unlock KES 1,500</button>`;
+        area.innerHTML = `
+          ${passBadge}
+          <div class="flex items-center gap-2 bg-slate-100 pl-2 pr-3 py-1 rounded-full">
+            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">${state.currentUser.name.charAt(0).toUpperCase()}</div>
+            <span class="hidden sm:inline text-xs font-bold text-slate-800">${state.currentUser.name.split(' ')[0]}</span>
+          </div>
+          <button onclick="logout()" title="Logout" class="text-slate-500 hover:text-rose-600 p-2 rounded-lg text-sm"><i class="fa-solid fa-right-from-bracket"></i></button>
+        `;
+      }
+    }
+
+    // ---------- REAL PHOTO UPLOAD + COMPRESSION ----------
+    function setupDragAndDrop() {
+      const dz = document.getElementById('upload-dropzone');
+      if (!dz) return;
+      ['dragenter', 'dragover'].forEach(evt => {
+        dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('border-emerald-600', 'bg-emerald-100/60'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.remove('border-emerald-600', 'bg-emerald-100/60'); });
+      });
+      dz.addEventListener('drop', e => {
+        if (e.dataTransfer && e.dataTransfer.files) processPhotoFiles(e.dataTransfer.files);
+      });
+    }
+
+    function handlePhotoFiles(e) {
+      if (e.target.files) processPhotoFiles(e.target.files);
+      e.target.value = '';
+    }
+
+    function processPhotoFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!files.length) { showToast('Please select valid image files (JPG, PNG, WEBP).'); return; }
+      const remaining = Math.max(0, 6 - state.uploadedPhotos.length);
+      if (remaining === 0) { showToast('Maximum 6 photos per listing.'); return; }
+
+      files.slice(0, remaining).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            state.uploadedPhotos.push(dataUrl);
+            renderPhotoPreviews();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photo-preview-grid');
+      if (state.uploadedPhotos.length === 0) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      grid.classList.remove('hidden');
+      grid.innerHTML = state.uploadedPhotos.map((src, idx) => `
+        <div class="relative h-24 rounded-xl overflow-hidden border ${idx === 0 ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} group">
+          <img src="${src}" class="w-full h-full object-cover" />
+          ${idx === 0 ? `<span class="absolute bottom-1 left-1 bg-emerald-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">Cover</span>` : ''}
+          <button type="button" onclick="removeUploadedPhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/80 text-white text-[10px] flex items-center justify-center hover:bg-rose-600">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeUploadedPhoto(idx) {
+      state.uploadedPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    // ---------- FILTERS ----------
+    function toggleAmenityFilter(chip) {
+      const idx = state.activeAmenityFilters.indexOf(chip);
+      if (idx === -1) state.activeAmenityFilters.push(chip);
+      else state.activeAmenityFilters.splice(idx, 1);
+
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        const active = state.activeAmenityFilters.includes(btn.dataset.chip);
+        btn.className = active
+          ? 'chip-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white border border-emerald-600 transition'
+          : 'chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition';
+      });
+      applyFilters(true);
+    }
+
+    function updateRentLabel() {
+      const val = Number(document.getElementById('filter-max-rent').value);
+      document.getElementById('max-rent-label').textContent = val >= 45000 ? '45,000+' : `${val.toLocaleString()}`;
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-gender').value = '';
+      document.getElementById('filter-estate').value = '';
+      document.getElementById('filter-uni').value = '';
+      document.getElementById('filter-type').value = '';
+      document.getElementById('filter-sort').value = 'newest';
+      document.getElementById('filter-max-rent').value = 45000;
+      state.activeAmenityFilters = [];
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.className = 'chip-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-emerald-400 transition';
+      });
+      updateRentLabel();
+      applyFilters(true);
+    }
+
+    function applyFilters(resetPage = false) {
+      if (resetPage) state.currentPage = 1;
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const gender = document.getElementById('filter-gender').value;
+      const estate = document.getElementById('filter-estate').value;
+      const uni = document.getElementById('filter-uni').value;
+      const type = document.getElementById('filter-type').value;
+      const sort = document.getElementById('filter-sort').value;
+      const maxRent = Number(document.getElementById('filter-max-rent').value);
+
+      let list = state.listings.filter(item => {
+        if (state.activeTab === 'universities' && !item.university) return false;
+        if (state.activeTab === 'saved' && !state.savedIds.includes(item.id)) return false;
+        if (gender && item.gender !== gender) return false;
+        if (estate && item.estate !== estate) return false;
+        if (uni && item.university !== uni) return false;
+        if (type && item.type !== type) return false;
+        if (maxRent < 45000 && item.rent > maxRent) return false;
+        if (state.activeAmenityFilters.length > 0) {
+          const amStr = item.amenities.join(' ').toLowerCase();
+          if (!state.activeAmenityFilters.every(a => amStr.includes(a.toLowerCase()))) return false;
+        }
+        if (q) {
+          const hay = `${item.title} ${item.estate} ${item.university} ${item.universityShort} ${item.type} ${item.gender}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.rent - b.rent);
+      else if (sort === 'price-desc') list.sort((a, b) => b.rent - a.rent);
+      else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else list.sort((a, b) => (b.isUserAdded - a.isUserAdded) || (b.featured - a.featured) || (b.createdAt - a.createdAt));
+
+      state.filteredListings = list;
+      renderListingsGrid();
+      renderPagination();
+    }
+
+    function toggleSave(e, id) {
+      e.stopPropagation();
+      const idx = state.savedIds.indexOf(id);
+      if (idx === -1) { state.savedIds.push(id); showToast('Saved to favorites!'); }
+      else { state.savedIds.splice(idx, 1); showToast('Removed from saved.'); }
+      saveState();
+      updateBadges();
+      renderListingsGrid();
+    }
+
+    function toggleCompare(e, id) {
+      e.stopPropagation();
+      const idx = state.compareIds.indexOf(id);
+      if (idx === -1) {
+        if (state.compareIds.length >= 3) { showToast('You can compare up to 3 hostels at a time.'); return; }
+        state.compareIds.push(id);
+        showToast(`Added to Compare (${state.compareIds.length}/3)`);
+      } else {
+        state.compareIds.splice(idx, 1);
+      }
+      updateBadges();
+      renderListingsGrid();
+    }
+
+    function clearCompare() {
+      state.compareIds = [];
+      updateBadges();
+      renderListingsGrid();
+      openCompareModal();
+    }
+
+    function openCompareModal() {
+      const body = document.getElementById('compare-modal-body');
+      const items = state.compareIds.map(id => state.listings.find(l => l.id === id)).filter(Boolean);
+      if (items.length === 0) {
+        body.innerHTML = `<div class="text-center py-12 text-slate-500 text-sm"><i class="fa-solid fa-scale-balanced text-3xl text-slate-300 mb-3 block"></i>No hostels selected yet. Click the <strong>Compare</strong> icon on any hostel card to compare up to 3 side-by-side.</div>`;
+      } else {
+        body.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200">
+                  <th class="p-3 text-slate-500 font-semibold w-36">Feature</th>
+                  ${items.map(it => `
+                    <th class="p-3 min-w-[200px]">
+                      <img src="${it.images[0]}" class="w-full h-28 object-cover rounded-xl mb-2" />
+                      <div class="font-extrabold text-slate-900 text-sm line-clamp-1">${it.title}</div>
+                      <button onclick="openPropertyModal('${it.id}'); closeModal('compare-modal')" class="text-emerald-700 font-semibold hover:underline text-[11px]">Open Full Details</button>
+                    </th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-3 font-semibold text-slate-500">Gender Rule</td>${items.map(it => `<td class="p-3 font-bold">${it.gender}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Monthly Rent</td>${items.map(it => `<td class="p-3 font-extrabold text-emerald-700">KES ${it.rent.toLocaleString()}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Location & Campus</td>${items.map(it => `<td class="p-3">${it.estate} (${it.universityShort || 'General'})</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Distance</td>${items.map(it => `<td class="p-3">${it.distance}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Rating</td>${items.map(it => `<td class="p-3 font-bold text-amber-600"><i class="fa-solid fa-star mr-1"></i>${it.rating} / 5</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Curfew / Rules</td>${items.map(it => `<td class="p-3 text-slate-600">${it.curfew}</td>`).join('')}</tr>
+                <tr><td class="p-3 font-semibold text-slate-500">Amenities</td>${items.map(it => `<td class="p-3 text-slate-600">${it.amenities.slice(0, 5).join(', ')}</td>`).join('')}</tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      document.getElementById('compare-modal').classList.remove('hidden');
+    }
+
+    function renderListingsGrid() {
+      const grid = document.getElementById('listings-grid');
+      const empty = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+
+      const total = state.filteredListings.length;
+      if (total === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        counter.textContent = 'Showing 0 Hostels';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const start = (state.currentPage - 1) * state.perPage;
+      const end = Math.min(start + state.perPage, total);
+      counter.textContent = `Showing ${start + 1}–${end} of ${total} Verified Hostels`;
+
+      const pageItems = state.filteredListings.slice(start, end);
+      grid.innerHTML = pageItems.map(item => {
+        const isSaved = state.savedIds.includes(item.id);
+        const isCmp = state.compareIds.includes(item.id);
+        const cover = (item.images && item.images[0]) ? item.images[0] : item.image;
+        const photoCount = item.images ? item.images.length : 1;
+
+        const genderBadge = item.gender === 'Boys Only'
+          ? `<span class="bg-blue-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-mars mr-1"></i>BOYS ONLY</span>`
+          : item.gender === 'Girls Only'
+            ? `<span class="bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-venus mr-1"></i>GIRLS ONLY</span>`
+            : `<span class="bg-purple-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-venus-mars mr-1"></i>MIXED / CO-ED</span>`;
+
+        return `
+          <article onclick="openPropertyModal('${item.id}')" class="bg-white rounded-2xl border border-slate-200 overflow-hidden card-hover cursor-pointer flex flex-col">
+            <div class="relative h-52 bg-slate-900 overflow-hidden">
+              <img src="${cover}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition duration-300 hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                ${genderBadge}
+                ${item.isUserAdded ? `<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">NEW UPLOAD</span>` : ''}
+              </div>
+
+              <!-- Save & Compare Quick Actions -->
+              <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                <button onclick="toggleCompare(event, '${item.id}')" title="Compare"
+                  class="w-8 h-8 rounded-full flex items-center justify-center text-xs shadow transition ${isCmp ? 'bg-indigo-600 text-white' : 'bg-white/90 text-slate-700 hover:bg-white'}">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </button>
+                <button onclick="toggleSave(event, '${item.id}')" title="Save"
+                  class="w-8 h-8 rounded-full flex items-center justify-center text-xs shadow transition ${isSaved ? 'bg-rose-500 text-white' : 'bg-white/90 text-slate-700 hover:bg-white'}">
+                  <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                </button>
+              </div>
+
+              <!-- Photo Count Badge -->
+              <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-images text-emerald-400"></i> ${photoCount} Photo${photoCount === 1 ? '' : 's'}
+              </div>
+
+              <!-- Price Tag -->
+              <div class="absolute bottom-3 right-3 bg-slate-900/90 backdrop-blur text-white px-3 py-1 rounded-xl text-sm font-extrabold border border-white/15">
+                KES ${item.rent.toLocaleString()}<span class="text-[10px] font-normal text-slate-300">/mo</span>
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-700 mb-1">
+                <span><i class="fa-solid fa-location-dot mr-1"></i>${item.estate}</span>
+                <span class="text-amber-600 font-bold"><i class="fa-solid fa-star mr-1"></i>${item.rating}</span>
+              </div>
+
+              <h3 class="font-bold text-slate-900 text-sm line-clamp-1 mb-1">${item.title}</h3>
+              <p class="text-xs text-slate-500 mb-2.5"><i class="fa-solid fa-person-walking mr-1 text-slate-400"></i>${item.distance} ${item.universityShort ? `• <span class="font-semibold text-slate-700">${item.universityShort}</span>` : ''}</p>
+
+              <div class="flex flex-wrap gap-1 mb-3">
+                ${item.amenities.slice(0, 3).map(a => `<span class="text-[10px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${a}</span>`).join('')}
+              </div>
+
+              <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs">
+                  <span class="block text-slate-400 text-[9px] uppercase tracking-wider">${item.caretaker}</span>
+                  <span class="font-bold text-slate-800 ${state.hasTenantPass ? '' : 'blur-contact'}">${state.hasTenantPass ? item.phone : item.maskedPhone}</span>
+                </div>
+                <span class="text-xs font-bold ${state.hasTenantPass ? 'text-emerald-700 bg-emerald-50' : 'text-amber-700 bg-amber-50'} px-3 py-1.5 rounded-xl">
+                  ${state.hasTenantPass ? '<i class="fa-solid fa-phone mr-1"></i>Call' : '<i class="fa-solid fa-lock mr-1"></i>View'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPagination() {
+      const container = document.getElementById('pagination-controls');
+      const totalPages = Math.ceil(state.filteredListings.length / state.perPage);
+      if (totalPages <= 1) { container.innerHTML = ''; return; }
+      let html = `<button onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''} class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold disabled:opacity-40 hover:border-emerald-400">Prev</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - state.currentPage) <= 1) {
+          html += `<button onclick="goToPage(${p})" class="w-9 h-9 rounded-xl text-xs font-bold transition ${p === state.currentPage ? 'bg-emerald-600 text-white shadow' : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-400'}">${p}</button>`;
+        } else if (Math.abs(p - state.currentPage) === 2) {
+          html += `<span class="px-1 text-slate-400 text-xs">...</span>`;
+        }
+      }
+      html += `<button onclick="goToPage(${state.currentPage + 1})" ${state.currentPage === totalPages ? 'disabled' : ''} class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold disabled:opacity-40 hover:border-emerald-400">Next</button>`;
+      container.innerHTML = html;
+    }
+
+    function goToPage(p) {
+      const totalPages = Math.ceil(state.filteredListings.length / state.perPage);
+      if (p < 1 || p > totalPages) return;
+      state.currentPage = p;
+      renderListingsGrid();
+      renderPagination();
+      window.scrollTo({ top: 320, behavior: 'smooth' });
+    }
+
+    // ---------- PROPERTY MODAL WITH INTERACTIVE PHOTO GALLERY & REVIEWS ----------
+    function openPropertyModal(id) {
+      const item = state.listings.find(x => x.id === id);
+      if (!item) return;
+      state.modalActiveListingId = id;
+      state.modalActivePhotoIdx = 0;
+      renderPropertyModal(item);
+      document.getElementById('property-modal').classList.remove('hidden');
+    }
+
+    function setModalPhoto(idx) {
+      const item = state.listings.find(x => x.id === state.modalActiveListingId);
+      if (!item) return;
+      const imgs = item.images && item.images.length ? item.images : [item.image];
+      state.modalActivePhotoIdx = (idx + imgs.length) % imgs.length;
+      document.getElementById('modal-main-photo').src = imgs[state.modalActivePhotoIdx];
+      document.getElementById('modal-photo-counter').textContent = `${state.modalActivePhotoIdx + 1} / ${imgs.length}`;
+      document.querySelectorAll('.modal-thumb').forEach((el, i) => {
+        el.className = i === state.modalActivePhotoIdx
+          ? 'modal-thumb h-14 rounded-lg overflow-hidden cursor-pointer border-2 border-emerald-500 ring-2 ring-emerald-200'
+          : 'modal-thumb h-14 rounded-lg overflow-hidden cursor-pointer border border-white/20 opacity-70 hover:opacity-100';
+      });
+    }
+
+    function renderPropertyModal(item) {
+      const unlocked = state.hasTenantPass;
+      const waDigits = (item.waDigits || item.phone).replace(/[^0-9]/g, '');
+      const imgs = item.images && item.images.length ? item.images : [item.image];
+
+      const genderTag = item.gender === 'Boys Only'
+        ? `<span class="bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-mars mr-1"></i>BOYS ONLY</span>`
+        : item.gender === 'Girls Only'
+          ? `<span class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-venus mr-1"></i>GIRLS ONLY</span>`
+          : `<span class="bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full"><i class="fa-solid fa-venus-mars mr-1"></i>MIXED / CO-ED</span>`;
+
+      document.getElementById('property-modal-content').innerHTML = `
+        <!-- Top Interactive Photo Gallery -->
+        <div class="grid md:grid-cols-12 bg-slate-950 text-white">
+          <div class="md:col-span-7 p-3 sm:p-4 flex flex-col gap-2.5">
+            <div class="relative h-64 sm:h-80 rounded-xl overflow-hidden bg-slate-900">
+              <img id="modal-main-photo" src="${imgs[0]}" class="w-full h-full object-cover" />
+              ${imgs.length > 1 ? `
+                <button onclick="setModalPhoto(state.modalActivePhotoIdx - 1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="setModalPhoto(state.modalActivePhotoIdx + 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+              ` : ''}
+              <span id="modal-photo-counter" class="absolute bottom-2.5 right-2.5 bg-black/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">1 / ${imgs.length}</span>
+            </div>
+            ${imgs.length > 1 ? `
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                ${imgs.map((src, idx) => `
+                  <div onclick="setModalPhoto(${idx})" class="modal-thumb h-14 rounded-lg overflow-hidden cursor-pointer ${idx === 0 ? 'border-2 border-emerald-500 ring-2 ring-emerald-200' : 'border border-white/20 opacity-70 hover:opacity-100'}">
+                    <img src="${src}" class="w-full h-full object-cover" />
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="md:col-span-5 p-5 sm:p-6 flex flex-col justify-center bg-slate-900 border-t md:border-t-0 md:border-l border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${genderTag}
+              <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-star mr-1"></i>${item.rating} (${(item.reviews || []).length} reviews)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${item.title}</h2>
+            <p class="text-xs text-slate-300"><i class="fa-solid fa-graduation-cap text-emerald-400 mr-1.5"></i>${item.university || 'Nairobi Area'}</p>
+            <p class="text-xs text-slate-300"><i class="fa-solid fa-location-dot text-rose-400 mr-1.5"></i>${item.estate} • ${item.distance}</p>
+
+            <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700/60 mt-2">
+              <span class="text-[10px] text-slate-400 block uppercase font-semibold">Starting Monthly Rate</span>
+              <div class="flex items-baseline gap-1">
+                <strong class="text-2xl font-extrabold text-amber-400">KES ${item.rent.toLocaleString()}</strong>
+                <span class="text-xs text-slate-400">/ month</span>
+              </div>
+              <span class="text-[11px] text-emerald-400 font-semibold block mt-1"><i class="fa-solid fa-circle-check mr-1"></i>${item.deposit}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details & Sidebar -->
+        <div class="p-5 sm:p-6 grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 space-y-5">
+            <!-- Room Tiers -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Room Types & Pricing</h3>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                ${(item.occupancyOptions || []).map(opt => `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                    <span class="block text-[11px] font-bold text-slate-800">${opt.sharing}</span>
+                    <strong class="text-sm font-extrabold text-emerald-700">KES ${opt.price.toLocaleString()}</strong>
+                    <span class="block text-[9px] text-slate-500 mt-0.5">Bed & desk included</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Rules -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1"><i class="fa-solid fa-shield-halved mr-1.5"></i>Gender Policy & Rules</h4>
+              <p class="text-xs text-slate-800 font-semibold">${item.gender} • ${item.curfew}</p>
+            </div>
+
+            <!-- Amenities -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Amenities & Comfort</h3>
+              <div class="grid grid-cols-2 gap-2">
+                ${item.amenities.map(a => `
+                  <div class="text-xs text-slate-700 flex items-center gap-2 bg-slate-50 border border-slate-100 p-2 rounded-lg">
+                    <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i><span>${a}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Directions -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1"><i class="fa-solid fa-map-pin text-rose-600 mr-1.5"></i>Exact Gate Directions</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">${item.gateInstructions}</p>
+            </div>
+
+            <!-- Reviews -->
+            <div class="border-t border-slate-100 pt-4 space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Student Reviews</h3>
+              <div class="space-y-2">
+                ${(item.reviews || []).map(r => `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+                    <div class="flex items-center justify-between mb-1">
+                      <strong class="text-slate-900">${r.author}</strong>
+                      <span class="text-amber-500 font-bold">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+                    </div>
+                    <p class="text-slate-600">${r.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <form onsubmit="handleAddReview(event, '${item.id}')" class="flex flex-wrap gap-2">
+                <select id="rev-stars" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs bg-white font-semibold">
+                  <option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option>
+                </select>
+                <input id="rev-text" required type="text" placeholder="Share your experience..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Post</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Sidebar -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-emerald-700 block">Verified Caretaker</span>
+                  <h4 class="text-sm font-extrabold text-slate-900">${item.caretaker}</h4>
+                </div>
+              </div>
+
+              ${unlocked ? `
+                <div class="bg-white rounded-xl p-3.5 border border-emerald-200">
+                  <span class="text-[10px] text-slate-400 block uppercase font-semibold">Direct Phone</span>
+                  <strong class="text-base font-extrabold text-slate-900">${item.phone}</strong>
+                </div>
+                <a href="tel:${item.phone.replace(/\s+/g, '')}" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                  <i class="fa-solid fa-phone"></i> Call Caretaker Directly
+                </a>
+                <a href="https://wa.me/${waDigits}?text=${encodeURIComponent('Hello ' + item.caretaker + ', I found ' + item.title + ' on KejaDirect Nairobi. Is a room still available?')}" target="_blank" rel="noopener"
+                  class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                  <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
+                </a>
+              ` : `
+                <div class="bg-white rounded-xl p-4 border border-slate-200 relative overflow-hidden">
+                  <div class="blur-contact space-y-1">
+                    <span class="text-[10px] text-slate-400 block">Direct Phone</span>
+                    <strong class="text-base font-extrabold text-slate-900">${item.phone}</strong>
+                    <p class="text-[11px] text-slate-600">${item.gateInstructions}</p>
+                  </div>
+                  <div class="absolute inset-0 flex items-center justify-center bg-white/45 backdrop-blur-[2px]">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow"><i class="fa-solid fa-lock mr-1.5"></i>Contacts Locked</span>
+                  </div>
+                </div>
+                <button onclick="openUnlockModal()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3.5 rounded-xl text-xs shadow transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-unlock-keyhole"></i> Unlock All Contacts (KES 1,500)
+                </button>
+              `}
+            </div>
+
+            <!-- Inquiry Box -->
+            <form onsubmit="handlePropertyInquiry(event, '${item.id}')" class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <h4 class="text-xs font-bold text-slate-800 mb-1.5">Send Quick Message to Caretaker</h4>
+              <input required type="text" placeholder="Ask about vacancy, viewing time, water..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none mb-2" />
+              <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-xl">Send Inquiry</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddReview(e, propId) {
+      e.preventDefault();
+      const item = state.listings.find(x => x.id === propId);
+      if (!item) return;
+      const stars = Number(document.getElementById('rev-stars').value);
+      const text = document.getElementById('rev-text').value.trim();
+      const author = state.currentUser ? state.currentUser.name : 'Student Reviewer';
+      item.reviews = item.reviews || [];
+      item.reviews.unshift({ author, stars, text });
+      const avg = item.reviews.reduce((s, r) => s + r.stars, 0) / item.reviews.length;
+      item.rating = Number(avg.toFixed(1));
+      saveState();
+      renderPropertyModal(item);
+      showToast('Review posted!');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // ---------- AUTH & 2FA ----------
+    function openAuthModal(mode = 'signin') {
+      setAuthMode(mode);
+      document.getElementById('auth-step-1').classList.remove('hidden');
+      document.getElementById('auth-step-2').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function setAuthMode(mode) {
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-title').textContent = isSignup ? 'Create KejaDirect Account' : 'Sign In to KejaDirect';
+      document.getElementById('auth-name-group').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-role-group').classList.toggle('hidden', !isSignup);
+      document.getElementById('tab-signin').className = !isSignup ? 'py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-900' : 'py-1.5 text-xs font-bold rounded-lg text-slate-600';
+      document.getElementById('tab-signup').className = isSignup ? 'py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-900' : 'py-1.5 text-xs font-bold rounded-lg text-slate-600';
+    }
+
+    function handleAuthStep1(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+      const role = document.getElementById('auth-role').value;
+      state.pendingAuth = { name, email, role };
+      sendNewOtp();
+      document.getElementById('otp-email-display').textContent = email;
+      document.getElementById('auth-step-1').classList.add('hidden');
+      document.getElementById('auth-step-2').classList.remove('hidden');
+      document.getElementById('otp-input').value = '';
+      document.getElementById('otp-error').classList.add('hidden');
+    }
+
+    function sendNewOtp() {
+      state.currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('gmail-toast-code').textContent = state.currentOtp;
+      document.getElementById('gmail-toast').classList.remove('hidden');
+      const btn = document.getElementById('resend-otp-btn');
+      let sec = 30;
+      btn.disabled = true;
+      btn.textContent = `Resend in ${sec}s`;
+      clearInterval(state.otpTimer);
+      state.otpTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) { clearInterval(state.otpTimer); btn.disabled = false; btn.textContent = 'Resend Code'; }
+        else btn.textContent = `Resend in ${sec}s`;
+      }, 1000);
+    }
+
+    function resendOtp() { if (state.pendingAuth) sendNewOtp(); }
+    function autoFillOtp() { document.getElementById('otp-input').value = state.currentOtp; }
+    function backToAuthStep1() { document.getElementById('auth-step-2').classList.add('hidden'); document.getElementById('auth-step-1').classList.remove('hidden'); }
+
+    function handleVerifyOtp(e) {
+      e.preventDefault();
+      if (document.getElementById('otp-input').value.trim() !== state.currentOtp) {
+        document.getElementById('otp-error').classList.remove('hidden');
+        return;
+      }
+      state.currentUser = state.pendingAuth;
+      saveState();
+      renderNavbarAuth();
+      document.getElementById('gmail-toast').classList.add('hidden');
+      closeModal('auth-modal');
+      showToast(`Welcome, ${state.currentUser.name}!`);
+    }
+
+    function logout() { state.currentUser = null; saveState(); renderNavbarAuth(); showToast('Signed out.'); }
+
+    // ---------- M-PESA ----------
+    function openUnlockModal() {
+      if (!state.currentUser) { showToast('Please sign in first.'); openAuthModal('signin'); return; }
+      state.mpesaContext = 'tenant';
+      document.getElementById('mpesa-title').textContent = 'Unlock Tenant Pass (M-Pesa)';
+      document.getElementById('mpesa-subtitle').textContent = 'One-time pass unlocks all direct caretaker numbers';
+      document.getElementById('mpesa-amount').textContent = 'KES 1,500';
+      showMpesaForm();
+    }
+
+    function openCaretakerSubModal() {
+      state.mpesaContext = 'caretaker';
+      document.getElementById('mpesa-title').textContent = 'Caretaker Subscription (M-Pesa)';
+      document.getElementById('mpesa-subtitle').textContent = '30-day verified listing plan';
+      document.getElementById('mpesa-amount').textContent = 'KES 2,000';
+      showMpesaForm();
+    }
+
+    function showMpesaForm() {
+      document.getElementById('mpesa-step-form').classList.remove('hidden');
+      document.getElementById('mpesa-step-processing').classList.add('hidden');
+      document.getElementById('mpesa-modal').classList.remove('hidden');
+    }
+
+    function handleMpesaPay(e) {
+      e.preventDefault();
+      const phone = document.getElementById('mpesa-phone').value.trim();
+      const amount = state.mpesaContext === 'tenant' ? 1500 : 2000;
+      const plan = state.mpesaContext === 'tenant' ? 'Tenant Pass' : 'Caretaker plan';
+      const message = `Hello KejaDirect, I paid KES ${amount} for the ${plan}. Sender phone: ${phone}. Email: ${state.currentUser?.email || 'Guest'}. Please verify.`;
+      const waUrl = 'https://wa.me/254103071118?text=' + encodeURIComponent(message);
+      document.getElementById('mpesa-step-form').classList.add('hidden');
+      const panel = document.getElementById('mpesa-step-processing');
+      panel.classList.remove('hidden');
+      const old = panel.querySelector('a'); if (old) old.remove();
+      const a = document.createElement('a');
+      a.href = waUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'inline-flex mt-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-5 rounded-xl text-sm shadow';
+      a.textContent = 'Open WhatsApp to Send Proof';
+      panel.appendChild(a);
+    }
+
+    // ---------- CARETAKER PORTAL ----------
+    function renderCaretakerPortal() {
+      const subCard = document.getElementById('caretaker-sub-card');
+      subCard.innerHTML = state.caretakerSubExpiry
+        ? `<div class="flex items-center justify-between mb-1"><span class="text-xs font-semibold text-emerald-300">Subscription</span><span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">ACTIVE</span></div>
+           <div class="text-lg font-extrabold text-white">Valid until ${state.caretakerSubExpiry}</div>
+           <button onclick="openCaretakerSubModal()" class="mt-3 w-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold py-2 rounded-xl">Renew (KES 2,000)</button>`
+        : `<div class="flex items-center justify-between mb-1"><span class="text-xs font-semibold text-slate-300">Listing Plan</span><span class="bg-amber-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">FREE DEMO</span></div>
+           <div class="text-lg font-extrabold text-white">KES 2,000 / month</div>
+           <button onclick="openCaretakerSubModal()" class="mt-3 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2.5 rounded-xl">Activate via M-Pesa</button>`;
+
+      const myListingsEl = document.getElementById('caretaker-my-listings');
+      const userAdded = state.listings.filter(l => l.isUserAdded);
+      myListingsEl.innerHTML = userAdded.length === 0
+        ? `<p class="text-xs text-slate-400 italic">No uploaded listings yet. Upload photos and publish your first hostel!</p>`
+        : userAdded.map(l => `
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-3">
+              <img src="${l.images[0]}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-slate-200" />
+              <div class="min-w-0 flex-1">
+                <h4 class="text-xs font-bold text-slate-900 truncate">${l.title}</h4>
+                <p class="text-[11px] text-slate-500">${l.estate} • ${l.gender} • KES ${l.rent.toLocaleString()}</p>
+              </div>
+              <button onclick="deleteUserListing('${l.id}')" class="text-slate-400 hover:text-rose-600 p-1.5 text-xs" title="Delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          `).join('');
+
+      document.getElementById('caretaker-inquiries-list').innerHTML = state.inquiries.slice(0, 5).map(inq => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-800">
+            <span class="truncate pr-2">${inq.propertyTitle}</span>
+            <span class="text-slate-400 font-normal shrink-0">${inq.time}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">${inq.message}</p>
+        </div>
+      `).join('');
+    }
+
+    function deleteUserListing(id) {
+      state.listings = state.listings.filter(l => l.id !== id);
+      saveState();
+      renderCaretakerPortal();
+      showToast('Listing removed.');
+    }
+
+    function handleAddProperty(e) {
+      e.preventDefault();
+      const title = document.getElementById('cp-title').value.trim();
+      const estate = document.getElementById('cp-estate').value;
+      const gender = document.getElementById('cp-gender').value;
+      const type = document.getElementById('cp-type').value;
+      const rent = Number(document.getElementById('cp-rent').value);
+      const uniName = document.getElementById('cp-uni').value;
+      const uniObj = UNIVERSITIES.find(u => u.name === uniName);
+      const caretaker = document.getElementById('cp-caretaker').value.trim();
+      const phone = document.getElementById('cp-phone').value.trim();
+      const deposit = document.getElementById('cp-deposit').value.trim() || '1 Month Rent Deposit';
+      const distance = document.getElementById('cp-distance').value.trim();
+      const gate = document.getElementById('cp-gate').value.trim();
+      const amenities = document.getElementById('cp-amenities').value.split(',').map(s => s.trim()).filter(Boolean);
+      const rules = document.getElementById('cp-rules').value.trim() || 'Standard student curfew rules apply.';
+
+      const imgs = state.uploadedPhotos.length > 0
+        ? [...state.uploadedPhotos]
+        : [ROOM_PHOTOS[Math.floor(Math.random() * ROOM_PHOTOS.length)]];
+
+      const newProp = {
+        id: 'hostel-user-' + Date.now(),
+        title: `${title} — ${type}`,
+        gender, estate,
+        university: uniObj ? uniObj.name : '',
+        universityShort: uniObj ? uniObj.short : '',
+        type, rent, deposit, distance, caretaker, phone,
+        maskedPhone: maskPhone(phone),
+        waDigits: phone.replace(/[^0-9]/g, ''),
+        gateInstructions: gate,
+        curfew: rules,
+        rating: 5.0,
+        reviews: [],
+        occupancyOptions: [
+          { sharing: '4-Sharing Room', price: Math.max(2500, rent - 1000) },
+          { sharing: '2-Sharing (Twin)', price: rent },
+          { sharing: 'Single Private', price: rent + 2500 }
+        ],
+        amenities: amenities.length ? amenities : ['High-Speed Wi-Fi', 'Hot Shower', 'CCTV Security'],
+        images: imgs,
+        image: imgs[0],
+        verified: true,
+        featured: true,
+        isUserAdded: true,
+        createdAt: Date.now()
+      };
+
+      state.listings.unshift(newProp);
+      state.uploadedPhotos = [];
+      saveState();
+      e.target.reset();
+      renderPhotoPreviews();
+      renderCaretakerPortal();
+      showToast(`"${title}" is live with ${imgs.length} photo${imgs.length === 1 ? '' : 's'}!`);
+      switchMainTab('browse');
+    }
+
+    // ---------- INQUIRIES ----------
+    function addInquiryRecord(propertyTitle, area, budget, message, autoReply) {
+      state.inquiries.unshift({
+        id: 'inq-' + Date.now(),
+        propertyTitle,
+        sender: state.currentUser ? state.currentUser.name : 'Guest Student',
+        area, budget, message, reply: autoReply,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveState();
+      updateBadges();
+    }
+
+    function handlePropertyInquiry(e, propId) {
+      e.preventDefault();
+      const item = state.listings.find(x => x.id === propId);
+      const input = e.target.querySelector('input');
+      const msg = input.value.trim();
+      addInquiryRecord(
+        item.title, item.estate, `KES ${item.rent.toLocaleString()}/mo`, msg,
+        `${item.caretaker} replied: "Hello! We have vacancies in our ${item.gender} hostel. Viewings run daily 8:00 AM – 6:00 PM."`
+      );
+      input.value = '';
+      showToast('Inquiry sent! Check Inquiries tab for the reply.');
+    }
+
+    function handleGlobalInquiry(e) {
+      e.preventDefault();
+      const area = document.getElementById('inq-area').value.trim();
+      const gender = document.getElementById('inq-gender').value;
+      const budget = document.getElementById('inq-budget').value.trim() || 'Flexible';
+      const msg = document.getElementById('inq-message').value.trim();
+      addInquiryRecord(
+        `Hostel Request (${gender})`, area, budget, msg,
+        `We found verified ${gender} hostels near ${area} around KES ${budget}. Use the Gender & Amenity filters to browse them right away.`
+      );
+      e.target.reset();
+      renderInquiriesThread();
+      showToast('Support inquiry sent!');
+    }
+
+    function renderInquiriesThread() {
+      updateBadges();
+      document.getElementById('my-inquiries-thread').innerHTML = state.inquiries.map(inq => `
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-2.5 bg-slate-50/60">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-slate-900">${inq.propertyTitle}</span>
+              <span class="text-[11px] text-slate-500 ml-2">${inq.area} • ${inq.budget}</span>
+            </div>
+            <span class="text-[11px] text-slate-400">${inq.time}</span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-700"><strong class="text-slate-900">You:</strong> ${inq.message}</div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 flex items-start gap-2">
+            <i class="fa-solid fa-reply text-emerald-600 mt-0.5 shrink-0"></i>
+            <span><strong>Reply:</strong> ${inq.reply}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
